@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A3 Portraits | Ballers Mounts</title>
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+</head>
+<body style="padding-top: 80px;">
+    <header>
+        <nav>
+            <div class="logo"><a href="../../index.html">Ballers Mounts</a></div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="https://instagram.com/bigedi_brivian" target="_blank" class="cta-nav">Get Yours</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="size-hero" style="padding: 120px 0 50px; text-align: center; background: var(--bg-color);">
+            <div class="container">
+                <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">A3 Portraits</h1>
+                <p style="font-size: 1.5rem; color: var(--accent-color); font-weight: 700;">KES 700 <span style="font-weight: 400; font-size: 1rem; color: var(--secondary-color);">/ KES 1200 High Quality</span></p>
+                <p style="max-width: 600px; margin: 1rem auto; color: var(--secondary-color);">Our most popular size. Ideal for wall mounts and statement pieces in any room.</p>
+                <a href="https://instagram.com/bigedi_brivian" target="_blank" class="btn" style="margin-top: 2rem;">Order A3 on Instagram</a>
+            </div>
+        </section>
+
+        <section class="portfolio">
+            <div class="container">
+                <div class="portfolio-grid">
+                    <div class="portfolio-item"><div class="portfolio-image"><img src="../../assets/images/img/a3/1.jpeg" alt="A3 Example"></div></div>
+                    <div class="portfolio-item"><div class="portfolio-image"><img src="../../assets/images/img/a3/2.jpeg" alt="A3 Example"></div></div>
+                    <div class="portfolio-item"><div class="portfolio-image"><img src="../../assets/images/img/a3/3.jpeg" alt="A3 Example"></div></div>
+                    <div class="portfolio-item"><div class="portfolio-image"><img src="../../assets/images/img/a3/4.jpeg" alt="A3 Example"></div></div>
+                    <div class="portfolio-item"><div class="portfolio-image"><img src="../../assets/images/img/a3/5.jpeg" alt="A3 Example"></div></div>
+                    <div class="portfolio-item"><div class="portfolio-image"><img src="../../assets/images/img/a3/6.jpeg" alt="A3 Example"></div></div>
+                    <div class="portfolio-item"><div class="portfolio-image"><img src="../../assets/images/img/a3/7.jpeg" alt="A3 Example"></div></div>
+                    <div class="portfolio-item"><div class="portfolio-image"><img src="../../assets/images/img/a3/8.jpeg" alt="A3 Example"></div></div>
+                    <div class="portfolio-item"><div class="portfolio-image"><img src="../../assets/images/img/a3/9.jpeg" alt="A3 Example"></div></div>
+                    <div class="portfolio-item"><div class="portfolio-image"><img src="../../assets/images/img/a3/10.jpeg" alt="A3 Example"></div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-wrapper">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="logo"><a href="../../index.html" style="text-decoration: none; color: inherit;">Ballers Mounts</a></div>
+                    <p>Turning your favorite moments into timeless digital masterpieces.</p>
+                </div>
+                <div class="footer-column footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../a3">Gallery</a></li>
+                        <li><a href="../a0">All Sizes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column footer-social">
+                    <h4>Connect</h4>
+                    <a href="https://instagram.com/bigedi_brivian" target="_blank" class="social-link">Instagram</a>
+                    <p>@bigedi_brivian</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ballers Mounts. All rights reserved.</p>
+                <a href="https://iyonicorp.com" target="_blank" class="powered-by">Powered by <strong>IYONICORP</strong></a>
+            </div>
+        </div>
+    </footer>
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">×</button>
+        <img src="" alt="" id="lightbox-image">
+    </div>
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('mobile-menu');
+        const navUl = document.querySelector('nav ul');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navUl.classList.toggle('active');
+        });
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const portfolioImages = document.querySelectorAll('.portfolio-image img');
+
+        portfolioImages.forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImage.src = img.src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>

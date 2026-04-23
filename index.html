@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ballers Mounts | Custom Digital Art</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+</head>
+<body style="padding-top: 80px;">
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html">Ballers Mounts</a></div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="https://instagram.com/bigedi_brivian" target="_blank" class="cta-nav">Get Yours</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero" style="padding-top: 20px; background: linear-gradient(rgba(250, 249, 246, 0.7), rgba(250, 249, 246, 0.7)), url('assets/images/img/a3/1.jpeg') center/cover;">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Your Memories, <br><span>Transformed into Art</span></h1>
+                    <p>Bespoke digital portraits crafted from your favorite photographs. Elegant, timeless, and uniquely yours.</p>
+                    <a href="#sizes" class="btn">View Sizes</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="sizes" class="portfolio">
+            <div class="container">
+                <h2 class="section-title">Select Your Size</h2>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">
+                            <img src="assets/images/img/a4/2.jpeg" alt="A4 Portrait">
+                        </div>
+                        <div class="item-info">
+                            <h3>A4 Portraits</h3>
+                            <p class="price">KES 350</p>
+                            <a href="pages/a4" class="cta-btn">View Gallery</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">
+                            <img src="assets/images/img/a3/1.jpeg" alt="A3 Portrait">
+                        </div>
+                        <div class="item-info">
+                            <h3>A3 Portraits</h3>
+                            <p class="price">KES 700 / 1200</p>
+                            <a href="pages/a3" class="cta-btn">View Gallery</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">
+                            <img src="assets/images/img/a2/4.jpeg" alt="A2 Portrait">
+                        </div>
+                        <div class="item-info">
+                            <h3>A2 Portraits</h3>
+                            <p class="price">KES 1,800</p>
+                            <a href="pages/a2" class="cta-btn">View Gallery</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">
+                            <img src="assets/images/img/a1/6.jpeg" alt="A1 Portrait">
+                        </div>
+                        <div class="item-info">
+                            <h3>A1 Portraits</h3>
+                            <p class="price">KES 2,900</p>
+                            <a href="pages/a1" class="cta-btn">View Gallery</a>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">
+                            <img src="assets/images/img/a0/10.jpeg" alt="A0 Portrait">
+                        </div>
+                        <div class="item-info">
+                            <h3>A0 Portraits</h3>
+                            <p class="price">KES 4,900</p>
+                            <a href="pages/a0" class="cta-btn">View Gallery</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-wrapper">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Ballers Mounts</a></div>
+                    <p>Turning your favorite moments into timeless digital masterpieces.</p>
+                </div>
+                <div class="footer-column footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="pages/a3">Gallery</a></li>
+                        <li><a href="pages/a0">All Sizes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column footer-social">
+                    <h4>Connect</h4>
+                    <a href="https://instagram.com/bigedi_brivian" target="_blank" class="social-link">Instagram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ballers Mounts. All rights reserved.</p>
+                <a href="https://iyonicorp.com" target="_blank" class="powered-by">Powered by <strong>IYONICORP</strong></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navUl = document.querySelector('nav ul');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navUl.classList.toggle('active');
+        });
+
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navUl.classList.remove('active');
+            });
+        });
+
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.portfolio-item, .step, .pricing-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
